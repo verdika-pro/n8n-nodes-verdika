@@ -16,9 +16,11 @@ jobs:
         with:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
+      - run: npm install -g npm@^11.15.0
       - run: npm ci
       - run: npm run lint:ci
       - run: npm run build
-      - run: npm publish --provenance --access public
+      # Staged: a maintainer approves the version with 2FA before it goes live.
+      - run: npm stage publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
