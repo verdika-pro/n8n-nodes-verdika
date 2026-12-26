@@ -2,25 +2,32 @@ name: Publish
 
 on:
   push:
-    tags: ['*.*.*']
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+
+permissions: {}
 
 jobs:
   publish:
     runs-on: ubuntu-latest
+    environment: npm-publish
     permissions:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
-      - run: npm install -g npm@^11.15.0
-      - run: npm ci
+          package-manager-cache: false
+      - run: test "$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - run: npm install -g npm@11.15.0 --ignore-scripts
+      - run: npm ci --ignore-scripts
       - run: npm run lint:ci
       - run: npm run build
       # Staged: a maintainer approves the version with 2FA before it goes live.
-      - run: npm stage publish --provenance --access public
+      - run: npm stage publish --provenance --access public --ignore-scripts
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

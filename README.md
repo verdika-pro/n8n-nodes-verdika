@@ -42,4 +42,8 @@ Tested on n8n 3.7.6 and 2.50.7.
 
 ## License
 
-MIT
+The code in this repository is licensed under the MIT License.
+
+## Trademarks
+
+The Verdika name and logo identify Verdika's own products and services. The MIT License covers the code and does not grant rights to use them.
