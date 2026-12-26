@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Verdika</title>
+  <path d="M50 10 L32 50" stroke="#6E9BFF" stroke-opacity="0.35" stroke-width="8" stroke-linecap="round"/>
+  <path d="M14 10 L32 50" stroke="#6E9BFF" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="32" cy="50" r="6.5" fill="#4ADE95"/>
+</svg>
