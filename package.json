@@ -6,7 +6,7 @@
   "license": "MIT",
   "homepage": "https://verdika.pro",
   "author": { "name": "Verdika", "email": "hola@verdika.pro" },
-  "repository": { "type": "git", "url": "git+https://github.com/KARCOR/n8n-nodes-verdika.git" },
+  "repository": { "type": "git", "url": "git+https://github.com/verdika-pro/n8n-nodes-verdika.git" },
   "scripts": {
     "build": "n8n-node build",
     "dev": "n8n-node dev",
